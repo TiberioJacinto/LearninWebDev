@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cafeteria Aleluia</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+    :root {
+      --color-coffee-dark: #4b2e0e;
+      --color-coffee-medium: #6f4e37;
+      --color-coffee-light: #c9b89a;
+      --color-bg-overlay: rgba(0, 0, 0, 0.45);
+      --color-bg: #f4f1ea;
+      --color-text-primary: #2e2e2e;
+      --color-text-light: #ffffff;
+      --spacing-xs: 8px;
+      --spacing-sm: 16px;
+      --spacing-md: 24px;
+      --spacing-lg: 32px;
+      --border-radius: 12px;
+      --box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      --transition-fast: 0.3s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: url('el-cafe-puede-tener-algunos-beneficios-muy-importantes-para-nuestra-salud.webp') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--spacing-lg);
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-color: var(--color-bg-overlay);
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      background-color: var(--color-coffee-dark);
+      color: var(--color-text-light);
+      max-width: 1200px;
+      padding: var(--spacing-md);
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+      box-shadow: var(--box-shadow);
+      user-select: none;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 2.4rem;
+      line-height: 1.2;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      width: 100%;
+      max-width: 1200px;
+      background-color: var(--color-coffee-medium);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spacing-md);
+      border-radius: 0 0 var(--border-radius) var(--border-radius);
+      box-shadow: var(--box-shadow);
+      user-select: none;
+      height: 56px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: var(--spacing-lg);
+    }
+
+    .nav-links li {
+      
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      color: var(--color-text-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: var(--border-radius);
+      transition: background-color var(--transition-fast);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background-color: var(--color-coffee-dark);
+      outline: none;
+    }
+
+    /* Hamburger menu button */
+    .mobile-menu-button {
+      background: none;
+      border: none;
+      color: var(--color-text-light);
+      font-size: 2rem;
+      cursor: pointer;
+      display: none;
+      padding: 0;
+      user-select: none;
+    }
+
+    /* Hamburger Icon bars */
+    .mobile-menu-button .bar {
+      display: block;
+      width: 25px;
+      height: 3px;
+      margin: 5px 0;
+      background-color: var(--color-text-light);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      background-color: var(--color-coffee-medium);
+      padding: var(--spacing-md);
+      flex-direction: column;
+      gap: var(--spacing-md);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 15;
+    }
+
+    .mobile-nav.show {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      color: var(--color-text-light);
+      text-decoration: none;
+      font-weight: 600;
+      padding: var(--spacing-sm);
+      border-radius: var(--border-radius);
+      font-size: 1.2rem;
+      transition: background-color var(--transition-fast);
+    }
+
+    .mobile-nav a:hover,
+    .mobile-nav a:focus {
+      background-color: var(--color-coffee-dark);
+      outline: none;
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      background-color: var(--color-bg);
+      margin-top: var(--spacing-lg);
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg);
+      box-shadow: var(--box-shadow);
+      width: 100%;
+    }
+
+    section#menu h2,
+    section#about h2,
+    section#contact h2 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      color: var(--color-coffee-dark);
+      border-bottom: 3px solid var(--color-coffee-medium);
+      padding-bottom: var(--spacing-xs);
+      margin-bottom: var(--spacing-md);
+      font-weight: 700;
+    }
+
+    /* Menu items container */
+    .menu-items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--spacing-md);
+    }
+
+    .menu-item {
+      background-color: var(--color-coffee-light);
+      border-radius: var(--border-radius);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      padding: var(--spacing-md);
+      flex: 1 1 200px;
+      max-width: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .menu-item:hover,
+    .menu-item:focus-within {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      outline: none;
+    }
+
+    .menu-item img {
+      max-width: 100%;
+      border-radius: var(--border-radius);
+      object-fit: cover;
+      margin-bottom: var(--spacing-sm);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .menu-item-text {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--color-coffee-dark);
+      text-align: center;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin: var(--spacing-sm) 0;
+      color: var(--color-text-primary);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      background-color: var(--color-coffee-dark);
+      color: var(--color-text-light);
+      width: 100%;
+      max-width: 1200px;
+      padding: var(--spacing-md);
+      text-align: center;
+      margin-top: auto;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      user-select: none;
+      font-size: 0.9rem;
+    }
+
+    a {
+      color: var(--color-coffee-medium);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    a:hover,
+    a:focus {
+      color: var(--color-coffee-dark);
+      outline: none;
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        padding: 0 var(--spacing-sm);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-button {
+        display: block;
+      }
+
+      section {
+        padding: var(--spacing-md);
+        margin-top: var(--spacing-md);
+      }
+
+      .menu-item {
+        max-width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bem-vindo à Cafeteria Aleluia</h1>
+  </header>
+
+  <nav role="navigation" aria-label="Navegação principal" >
+    <button class="mobile-menu-button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu de navegação">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">Sobre Nós</a></li>
+      <li><a href="#contact">Contato</a></li>
+    </ul>
+    <div id="mobile-menu" class="mobile-nav" hidden>
+      <a href="#menu" tabindex="-1">Menu</a>
+      <a href="#about" tabindex="-1">Sobre Nós</a>
+      <a href="#contact" tabindex="-1">Contato</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="menu">
+      <h2>Nosso Menu</h2>
+      <div class="menu-items">
+        <article class="menu-item" tabindex="0">
+          <img src="cafe-mais-caro-do-brasil-740x415.jpg" alt="Café Expresso" />
+          <div class="menu-item-text">Café Expresso - 500,00 MT</div>
+        </article>
+        <article class="menu-item" tabindex="0">
+          <img src="el-cafe-puede-tener-algunos-beneficios-muy-importantes-para-nuestra-salud.webp" alt="Cappuccino" />
+          <div class="menu-item-text">Cappuccino - 700,00 MT</div>
+        </article>
+        <article class="menu-item" tabindex="0">
+          <img src="tipos-cafe-grao-gourmet.webp" alt="Bolo de Chocolate" />
+          <div class="menu-item-text">Bolo de Chocolate - 1000,00 MT</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>Sobre Nós</h2>
+      <p>Uma cafeteria aconchegante onde cada xícara é preparada com carinho.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contato</h2>
+      <p>Email: <a href="mailto:aleluia@cafeteria.com">aleluia@cafeteria.com</a></p>
+      <p>Telefone: (258) 85 670 4132 / 87 902 5345</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="current-year"></span> Cafeteria Aleluia | Todos os Direitos Reservados | Powered by Tiberio</p>
+  </footer>
+
+  <script>
+    // Update footer year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const menuButton = document.querySelector('.mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuButton.addEventListener('click', () => {
+      const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isExpanded));
+      if (isExpanded) {
+        mobileMenu.hidden = true;
+        // Remove tabindex from links
+        mobileMenu.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+      } else {
+        mobileMenu.hidden = false;
+        // Enable tab on links
+        mobileMenu.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '0'));
+      }
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuButton.setAttribute('aria-expanded', 'false');
+        mobileMenu.hidden = true;
+        mobileMenu.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+      });
+    });
+  </script>
+</body>
+</html>
+

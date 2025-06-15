@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cafeteria Aleluia</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+</head>
+<body>
+  <header>
+    <h1>Bem-vindo à Cafeteria Aleluia</h1>
+  </header>
+
+  <nav role="navigation" aria-label="Navegação principal">
+    <button
+      class="mobile-menu-button"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Abrir menu de navegação"
+    >
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">Sobre Nós</a></li>
+      <li><a href="#testimonials">Depoimentos</a></li>
+      <li><a href="#contact">Contato</a></li>
+    </ul>
+    <div id="mobile-menu" class="mobile-nav" hidden>
+      <a href="#menu" tabindex="-1">Menu</a>
+      <a href="#about" tabindex="-1">Sobre Nós</a>
+      <a href="#testimonials" tabindex="-1">Depoimentos</a>
+      <a href="#contact" tabindex="-1">Contato</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="menu">
+      <h2>Nosso Menu</h2>
+      <div class="menu-items">
+        <article class="menu-item" tabindex="0">
+          <img src="cafe-mais-caro-do-brasil-740x415.jpg" alt="Café Expresso" />
+          <div class="menu-item-text">Café Expresso - 500,00 MT</div>
+          <div class="menu-item-description">Intenso e encorpado, preparado na pressão para extrair o sabor puro do grão.</div>
+          <div class="tag popular">Mais pedido</div>
+        </article>
+        <article class="menu-item" tabindex="0">
+          <img src="el-cafe-puede-tener-algunos-beneficios-muy-importantes-para-nuestra-salud.webp" alt="Cappuccino" />
+          <div class="menu-item-text">Cappuccino - 700,00 MT</div>
+          <div class="menu-item-description">Mistura perfeita de café espresso, leite vaporizado e espuma cremosa.</div>
+          <div class="tag new">Novo</div>
+        </article>
+        <article class="menu-item" tabindex="0">
+          <img src="tipos-cafe-grao-gourmet.webp" alt="Bolo de Chocolate" />
+          <div class="menu-item-text">Bolo de Chocolate - 1000,00 MT</div>
+          <div class="menu-item-description">Fofinho e saboroso, feito com chocolate premium para adoçar seu momento.</div>
+          <div class="tag vegan">Vegano</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>Sobre Nós</h2>
+      <p>Uma cafeteria aconchegante onde cada xícara é preparada com carinho.</p>
+      <button class="btn-primary">Faça seu pedido</button>
+    </section>
+
+    <section id="testimonials">
+      <h2>O que nossos clientes dizem</h2>
+      <div class="testimonials-container">
+        <blockquote class="testimonial">
+          <p>“Excelente atendimento e o café mais saboroso da cidade. Sempre volto!”</p>
+          <footer>— João Silva</footer>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>“Ambiente acolhedor e os bolos são irresistíveis. Recomendo a todos os amantes de café.”</p>
+          <footer>— Maria Oliveira</footer>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>“A melhor combinação de café expresso e doce que já provei. Sensacional!”</p>
+          <footer>— Pedro Santos</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contato</h2>
+      <p><span class="material-icons icon">email</span> Email: <a href="mailto:aleluia@cafeteria.com">aleluia@cafeteria.com</a></p>
+      <p><span class="material-icons icon">phone</span> Telefone: (258) 85 670 4132 / 87 902 5345</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook" class="social-icon"><span class="material-icons">facebook</span></a>
+        <a href="#" aria-label="Instagram" class="social-icon"><span class="material-icons">camera_alt</span></a>
+        <a href="#" aria-label="Twitter" class="social-icon"><span class="material-icons">twitter</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="current-year"></span> Cafeteria Aleluia | Todos os Direitos Reservados | Powered by Tiberio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
