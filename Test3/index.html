@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linha com Texto no Meio</title>
+    <style>
+        .line-with-text {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .line-with-text::before,
+        .line-with-text::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #000;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="line-with-text">Texto no Meio</div>
+</body>
+
+</html>

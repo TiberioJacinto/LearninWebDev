@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    text-align: center;
+}
+
+.consideration {
+    height: 5vh;
+    background-color: black;
+}
+
+.consideration a {
+    color: #c4c4c4;
+    font-size: 9px;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: 0.5s;
+}
+
+.consideration a:hover {
+    color: #95A31A;
+    transition: 0.5s;
+}
+
+a {
+    text-transform: uppercase;
+    text-decoration: none;
+    color: black;
+    transition: 0.5s;
+}
+
+.location {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 5vh;
+    border-bottom: 1px solid black;
+}
+
+.location a {
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+nav {
+    width: 80%;
+    height: 16vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+nav a {
+    font-size: 12px;
+}
+
+nav a:hover {
+    color: #95A31A;
+}
+
+nav .lingua {
+    font-size: 10px;
+}
+
+.logo {
+    width: 60px;
+}
+
+.btn-reservar {
+    padding: 5px;
+    border: 1px solid #c4c4c4;
+}
+
+.btn-reservar:hover {
+    border: 1px solid #95A31A;
+}
+
+#lingua-img {
+    width: 20px;
+}
+
+.destaque {
+    background: url('../images/foto-destaque.jpg') no-repeat;
+    padding: 5em;
+    color: white;
+}
+
+.destaque a {
+    color: white;
+}
+
+.destaque .texto {
+    text-align: left;
+}
+
+.texto h1 {
+    font-size: 2.5em;
+    font-weight: 500;
+}
+
+.texto .hair {
+    font-style: italic;
+    font-size: 19px;
+    margin: 10px 0px;
+}
+
+.texto .la {
+    font-size: 13px;
+    margin: 30px 0px;
+}
+
+.btn {
+    border: 1px solid #c4c4c4;
+    padding: 10px;
+    font-size: 11px;
+    font-weight: 200;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: 0.5s;
+    letter-spacing: 2px;
+}
+
+.btn:hover {
+    border: 1px solid #95A31A;
+    background-color: #95A31A;
+    transition: 0.5s;
+}
+
+.services {
+    display: flex;
+    justify-content: center;
+    margin: 4em;
+}
+
+.services .image {
+    width: 250px;
+    margin: 1em;
+}
+
+.services a {
+    font-size: 17px;
+    text-transform: capitalize;
+}
+
+.services a:hover {
+    color: #95A31A;
+}
+
+.services p {
+    font-size: 10px;
+    color: #c4c4c4;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
+}
+
+.services .servicos {
+    font-weight: bold;
+    margin: 2em;
+    font-size: 13px;
+}
+
+.services div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 300px;
+    margin-right: 2em;
+}
+
+.services .btn {
+    width: 7em;
+    height: 3vh;
+    background-color: black;
+    color: #f4f4f4;
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 200;
+}
+
+.services .btn:hover {
+    background-color: #95A31A;
+    color: #f4f4f4;
+}
+
+.testemunho {
+    display: flex;
+    align-items: center;
+}
+
+hr {
+    width: 1px;
+    height: 200px;
+    /* transform: rotate(90deg); */
+    background-color: #afafaf;
+    border: none;
+}
+
+.testemunho div {
+    margin: 2em;
+}
+
+.testemunho div p {
+    font-size: 10px;
+    color: #c4c4c4;
+}
+
+.line-with-text {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.line-with-text::before,
+.line-with-text::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #000;
+    margin: 0 10px;
+}
