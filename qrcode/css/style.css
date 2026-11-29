@@ -1,0 +1,35 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(194, 214, 228);
+    font-family: Arial, sans-serif;
+}
+
+.card {
+   width: 340px;
+   height: 500px; 
+   padding: 5px;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-around;
+   align-items: center;
+   text-align: center;
+   background-color: #f4f4f4;
+   border-radius: 10px;
+   
+}
+
+img {
+    border-radius: 10px;
+    width: 300px;
+    
+}
